@@ -97,12 +97,7 @@ exports.expressConfigure = (hookName, context) => {
 
       let isDone;
       const done = (error) => {
-        if (error) {
-          console.error('EP_IMAGE_UPLOAD UPLOAD ERROR', error);
-
-          return;
-        }
-
+        console.error('EP_IMAGE_UPLOAD UPLOAD ERROR', error);
         if (isDone) return;
         isDone = true;
 
@@ -146,11 +141,17 @@ exports.expressConfigure = (hookName, context) => {
         if (uploadResult) {
           uploadResult
               .then((data) => {
+                // stream_upload resolves nothing when it rejected the file; the
+                // error has already been handed to busboy's error handler.
+                if (!data || res.headersSent) return;
+                // stream_upload >= 0.2 resolves {size, filename}; filename is
+                // the S3 object URL for S3 storage.
+                let location = data.filename;
                 if (accessPath) {
-                  data = accessPath;
+                  location = accessPath;
                 }
 
-                return res.status(201).json(data);
+                return res.status(201).json(location);
               })
               .catch((err) => res.status(500).json(err));
         }
