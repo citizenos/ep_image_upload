@@ -97,12 +97,7 @@ exports.expressConfigure = (hookName, context) => {
 
       let isDone;
       const done = (error) => {
-        if (error) {
-          console.error('EP_IMAGE_UPLOAD UPLOAD ERROR', error);
-
-          return;
-        }
-
+        console.error('EP_IMAGE_UPLOAD UPLOAD ERROR', error);
         if (isDone) return;
         isDone = true;
 

@@ -65,6 +65,14 @@ describe(__filename, function () {
       const saved = path.join(tmpDir, padID, res.body.slice(prefix.length));
       assert.deepEqual(await fs.promises.readFile(saved), png);
     });
+
+    it('answers 403 fileType for a file type that is not allowed', async function () {
+      const res = await upload('notes.txt', 'text/plain').expect(403);
+      assert.equal(res.body.type, 'fileType');
+      const padDir = path.join(tmpDir, padID);
+      const files = fs.existsSync(padDir) ? await fs.promises.readdir(padDir) : [];
+      assert.deepEqual(files, []);
+    });
   });
 
   describe('S3 storage', function () {
