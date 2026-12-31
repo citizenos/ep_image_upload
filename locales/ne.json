@@ -1,0 +1,11 @@
+{
+	"@metadata": {
+		"authors": [
+			"सरोज कुमार ढकाल"
+		]
+	},
+	"ep_image_upload.toolbar.image_upload.title": "छवि अपलोड गर्नुहोस्",
+	"ep_image_upload.error.title": "त्रुटि",
+	"ep_image_upload.error.fileSize": "फाइल धेरै ठूलो छ! अधिकतम अनुमति प्राप्त साइज {{maxallowed}} MB हो ।",
+	"ep_image_upload.error.fileType": "अवैध फाइल प्रकार!"
+}
